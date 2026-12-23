@@ -57,6 +57,32 @@ def test_verified_download_is_pinned_and_repeatable(tmp_path, monkeypatch):
     assert len(calls) == 1
 
 
+def test_problem_filter_keeps_shared_metadata_and_matching_assets(tmp_path, monkeypatch):
+    root, snapshot, destination, _, calls = setup_download(tmp_path, monkeypatch)
+    files = {
+        "metadata.json": b"metadata",
+        "datasets/darcy/training.npz": b"train",
+        "evaluation/darcy.npz": b"errors",
+        "datasets/screened-poisson/test.npz": b"other",
+    }
+    manifest = json.loads((root / "configs/assets.json").read_text())
+    manifest["files"] = {}
+    for name, value in files.items():
+        path = snapshot / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(value)
+        manifest["files"][name] = {
+            "bytes": len(value),
+            "sha256": hashlib.sha256(value).hexdigest(),
+        }
+    (root / "configs/assets.json").write_text(json.dumps(manifest))
+    assert FETCH.download(destination, "darcy") == 3
+    assert set(calls[0]["allow_patterns"]) == set(files) - {
+        "datasets/screened-poisson/test.npz"
+    }
+    assert not (destination / "datasets/screened-poisson/test.npz").exists()
+
+
 def test_corrupt_batch_writes_no_destination_files(tmp_path, monkeypatch):
     _, snapshot, destination, _, _ = setup_download(tmp_path, monkeypatch)
     (snapshot / "checkpoints/b.pt").write_bytes(b"corrupt")

@@ -21,8 +21,11 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def download(destination: Path) -> int:
+def download(destination: Path, problem: str | None = None) -> int:
     from huggingface_hub import snapshot_download
+
+    if problem not in (None, "darcy", "screened-poisson"):
+        raise ValueError("unknown problem")
 
     manifest = json.loads((ROOT / "configs/assets.json").read_text())
     revision = manifest["revision"]
@@ -32,6 +35,11 @@ def download(destination: Path) -> int:
     selected = {}
     missing = []
     for name, record in manifest["files"].items():
+        if problem is not None and name.startswith(
+            ("datasets/", "checkpoints/", "evaluation/")
+        ):
+            if name.split("/")[1] not in (problem, problem + ".npz"):
+                continue
         path = PurePosixPath(name)
         if path.is_absolute() or ".." in path.parts or not path.parts:
             raise ValueError(f"Invalid artifact path: {name}")
@@ -84,9 +92,12 @@ def download(destination: Path) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--destination", type=Path, default=ROOT / "data")
+    parser.add_argument(
+        "--problem", choices=("darcy", "screened-poisson"), help="download one problem"
+    )
     args = parser.parse_args()
     try:
-        download(args.destination)
+        download(args.destination, args.problem)
     except ImportError as error:
         raise SystemExit(
             "Install download support: python -m pip install -e '.[data]'"

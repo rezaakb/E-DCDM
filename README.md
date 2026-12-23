@@ -5,108 +5,95 @@ Reference implementation of **E-DCDM**, accepted at ICLR 2027.
 Reza Akbarian Bafghi · Rahul Sharma · John L. Davenport · Maziar Raissi
 
 [Paper](https://openreview.net/forum?id=bxZoZLJULf) ·
-[Checkpoints and evaluation metrics](https://huggingface.co/datasets/rezaakb/E-DCDM)
+[Datasets and checkpoints](https://huggingface.co/datasets/rezaakb/E-DCDM)
 
-E-DCDM changes the training objective of a learned conjugate-direction solver.
-It maximizes exact one-step energy decrease, normalized by the error energy
-visible on a coarse space, while keeping the deployed solver unchanged.
-The matched residual objective is included for comparison.
+E-DCDM trains learned conjugate directions to maximize exact one-step energy
+decrease, normalized by error energy visible on a coarse space. It changes the
+training objective while retaining the deployed solver. The matched residual
+objective is included for comparison.
 
-## Install
+## Install and download
 
 ```sh
-python -m pip install -e '.[test]'
+python -m pip install -e '.[data,test]'
+python scripts/download_assets.py --problem darcy
+```
+
+Omit `--problem` to fetch both Darcy and screened Poisson. Downloads are pinned
+to a Hugging Face commit and checked against `configs/assets.json`. Data live
+under the ignored `data/` directory; differing local files are preserved.
+
+## Evaluate a released model
+
+```sh
+python scripts/evaluate.py --problem darcy \
+  --checkpoint data/checkpoints/darcy/energy/seed-812.pt --limit 8
+```
+
+Omit `--limit` to evaluate all 1,000 identities across 16 Darcy warm-start
+networks. Use `--device cuda` for GPU inference. The screened-Poisson test has
+96 identities in four strata; its selected energy model is `seed-823.pt` and
+its residual model is `seed-822.pt`. Evaluation runs the model on PDE inputs,
+warm starts and reference solutions. It does not simply print saved metrics.
+
+```sh
+python scripts/download_assets.py  # fetch both problems before summarizing both
+python scripts/summarize_results.py
+```
+
+The latter command separately summarizes the original saved metric arrays.
+
+## Train either objective
+
+```sh
+python scripts/train.py --problem darcy --objective energy --seed 811 \
+  --device cuda --output runs/darcy-energy-811
+python scripts/train.py --problem darcy --objective residual --seed 811 \
+  --device cuda --output runs/darcy-residual-811
+```
+
+The primary recipe uses 1,000 epochs, Adam at `1e-4`, batch size 32, and gradient
+clipping at 1. Use `--epochs 1` for a smoke run. Darcy paired seeds are 811–813;
+screened-Poisson seeds are 821–823. Both objectives read the same released
+recurrent states and cached histories, use sequential full-memory projection,
+and select a checkpoint by their own balanced validation objective. Checkpoints
+are tensor-only state dictionaries. Output directories are never overwritten.
+
+Training reads no reference solutions. The dataset also supplies reference
+solutions for evaluation and development; being solution-free during training
+does not make those targets unnecessary. [DATA.md](DATA.md) describes all arrays,
+identity splits, normalization, reference-target regeneration, and provenance.
+
+## Scope
+
+This release supports training from the fixed primary 2D recurrent-state data
+and evaluating all 12 supplied CNN checkpoints. It includes the actual PDE
+coefficients/potentials, right-hand sides, warm-start predictions and reference
+solutions. It does not regenerate the upstream warm-start networks or cover
+every auxiliary experiment in the paper. Historical development folders and
+logs are outside this implementation.
+
+The loss is empirical: lower solution error can coexist with higher residual
+error, and coarse-space selection depends on the problem. The results do not
+establish a general wall-clock advantage over classical solvers or AMG.
+
+## Package and checks
+
+`src/edcdm/` contains the network, solver, objectives, two PDE operators, and
+training/evaluation functions. `scripts/` provides the commands above;
+`tests/` checks mathematical and workflow behavior. One solver correction uses
+one new operator product, and seven corrections plus the initial residual use
+eight products. Extra operator calls for reporting errors are not solver steps.
+
+```python
+from edcdm import DenseDirection2D, DirectionHistory, conjugate_direction_step
+```
+
+```sh
 python -m pytest -q
 python -m ruff check .
 ```
 
-The implementation and unit tests work without downloading data.
-The Python package is named `edcdm`.
-
-## API
-
-```python
-from edcdm import (
-    DenseDirection2D,
-    DirectionHistory,
-    conjugate_direction_step,
-    normalized_line_energy_loss,
-    projected_normalized_line_energy_loss,
-    relative_post_step_residual_loss,
-)
-```
-
-`DenseDirection2D` maps a positive coefficient field `[batch, H+2, W+2]` and
-an interior residual `[batch, H, W]` to a direction `[batch, H, W]`.
-It normalizes the residual internally and uses 99,737 parameters at the default
-width of 28 channels.
-
-Given a matrix-free SPD operator `apply_A`, a cached history, and a current
-approximation `x`, one correction is:
-
-```python
-direction = model(coefficient, residual)
-x, residual, history, decrease = conjugate_direction_step(
-    x, residual, direction, history, apply_A
-)
-```
-
-Start with `DirectionHistory((), ())`. Each correction uses one new operator
-product and retains the protected direction and its operator image. Forming the
-initial residual requires a separate product. Full-memory storage grows with
-the number of corrections.
-
-For training, `normalized_line_energy_loss` returns
-`1 - (pᵀr)² / ((pᵀAp) Z)` per batch item. Supply a fixed positive coarse
-normalizer `Z = gᵀ G⁻¹ g`, where `g = Vᵀr` and `G = VᵀAV`.
-Use the same residual scaling in the numerator and normalizer.
-`projected_normalized_line_energy_loss` also applies the cached-history
-projection, with gradients flowing through the new direction.
-
-## Released weights and metrics
-
-```sh
-python -m pip install -e '.[data]'
-hf auth login
-python scripts/download_assets.py
-python scripts/summarize_results.py
-```
-
-Access currently requires an authorized Hugging Face account. Downloads are
-pinned to a dataset commit and verified against `configs/assets.json`; differing
-local files are preserved. Files are stored under the ignored `data/` folder.
-
-The release contains 12 tensor-only CNN state dictionaries and selected
-per-identity evaluation metrics for Darcy and screened Poisson. To load a model:
-
-```python
-import torch
-from edcdm import DenseDirection2D
-
-model = DenseDirection2D()
-state = torch.load("data/checkpoints/darcy/energy/seed-812.pt",
-                   map_location="cpu", weights_only=True)
-model.load_state_dict(state, strict=True)
-model.eval()
-```
-
-These weights are specific to the operators and training distributions described
-in the paper. The metric files contain solution-, energy-, and residual-error
-values, not PDE training inputs or solution targets. Full end-to-end retraining
-and the complete historical experiment pipeline are outside this code release.
-
-Energy training can improve solution error while increasing residual error;
-coarse-space choice is empirical. This implementation does not establish a
-general speed advantage over classical solvers. See the paper for the controlled
-comparisons and their limits.
-
-## Layout
-
-```text
-src/edcdm/    Direction network, solver, and training objectives
-scripts/     Asset download and evaluation-summary commands
-tests/       Mathematical and implementation checks
-configs/     Versioned asset manifest
-```
-
-MIT licensed. Dataset and baseline attribution is in [THIRD_PARTY.md](THIRD_PARTY.md).
+Code and author-trained weights are MIT licensed. Benchmark data are CC BY 4.0;
+source-specific attribution and transformations appear in
+[THIRD_PARTY.md](THIRD_PARTY.md) and in the dataset's notices.
