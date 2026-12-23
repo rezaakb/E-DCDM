@@ -1,8 +1,32 @@
 {
   "repo_id": "rezaakb/E-DCDM",
   "repo_type": "dataset",
-  "revision": "459e28fa7f69aea7456e171e1ba5a84aa36737d5",
+  "revision": "a0ac8a798114ed8e82bafd26c19fc47edce461e8",
   "files": {
+    "LICENSE": {
+      "bytes": 386,
+      "sha256": "726a4f85f39bbd3da68f0132af954339d79289fd801626296d7b2fb6e5cdcf86"
+    },
+    "LICENSES/CC-BY-4.0.txt": {
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "LICENSES/MIT.txt": {
+      "bytes": 1094,
+      "sha256": "f52ac2dd46bbfab852bd0b15621667bbf5e4557c41570112f87f010746d07630"
+    },
+    "README.md": {
+      "bytes": 2856,
+      "sha256": "78f76ead9a99586afe3978674d16ca6109568433bc98a4d0a654696e5ef1b259"
+    },
+    "SCHEMA.md": {
+      "bytes": 5790,
+      "sha256": "4c3a58384bba8d66a28b7a3c373479b68fd55a47fce34d39644ccc0a5d6d22cf"
+    },
+    "SOURCES.md": {
+      "bytes": 3121,
+      "sha256": "89306ff7b3dd5fdb9727d7db63d6b4c6207db3a20efacb95146e4b7200344413"
+    },
     "checkpoints/darcy/energy/seed-811.pt": {
       "bytes": 408105,
       "sha256": "58ce255aafaf6230a36912693d3efd4beacdacbe6d8284e246b67b9bfaa37b07"
@@ -51,6 +75,46 @@
       "bytes": 408105,
       "sha256": "54b27f52233173960d58c84aa85ca4a661c910ca742329c2b9e0bffceec88234"
     },
+    "datasets/darcy/development.npz": {
+      "bytes": 5872726,
+      "sha256": "3bfbe2b6e4478fe7e1d4d337e742eaea80373150e11e63ef997d406bec420be8"
+    },
+    "datasets/darcy/test.json": {
+      "bytes": 10872,
+      "sha256": "6a666036c2bf9f1d6d59d53614e16f68d3929823628126ba296e3c4290f633e1"
+    },
+    "datasets/darcy/test.npz": {
+      "bytes": 250317134,
+      "sha256": "045161b3d932b0d2278d04e9f83def58578b65910379adbe4f35c7ff8fe9c60f"
+    },
+    "datasets/darcy/training.json": {
+      "bytes": 1018,
+      "sha256": "614e80095e1ac736859993356c7008a00d36edc7a25612b4e1d7966ad6b01665"
+    },
+    "datasets/darcy/training.npz": {
+      "bytes": 322880350,
+      "sha256": "088e2f3f089d8e82afc8e7c6c1d4ad87f918821b66db48a498a4d08fd412f3e7"
+    },
+    "datasets/screened-poisson/development.npz": {
+      "bytes": 11386962,
+      "sha256": "8d62a3d38dafbea69b83089682b9afe9577d800c4e426f560e206c3e0a8af7ee"
+    },
+    "datasets/screened-poisson/test.json": {
+      "bytes": 1841,
+      "sha256": "635377a781a6a52d40608763bcd281607f69e051f788f0f385b0e4c2ca5b6857"
+    },
+    "datasets/screened-poisson/test.npz": {
+      "bytes": 17737773,
+      "sha256": "eda3552cf9da106c6165d080f286e74af9b891e2bda44f76e13a2060b3113eee"
+    },
+    "datasets/screened-poisson/training.json": {
+      "bytes": 1087,
+      "sha256": "2453c31bab328fb18c1378ac357ae9a5f16d0be89dba4cc83e5c7626374be15a"
+    },
+    "datasets/screened-poisson/training.npz": {
+      "bytes": 77381811,
+      "sha256": "dc277b37e82fa4ade1c3a101abcd535ae320cb01a4222dad4ab82d77a0efd3b8"
+    },
     "evaluation/darcy.npz": {
       "bytes": 318985,
       "sha256": "a05d54bca9ab45c9ff5a8d68b90a85b4250ebb47e58bf5dec2a2b074462e75a8"
@@ -60,8 +124,8 @@
       "sha256": "b72a0501d724556ee47f85ac7319a38f1d6a169bfe76e93673c8dac722b8c50a"
     },
     "metadata.json": {
-      "bytes": 1236,
-      "sha256": "5bd58d453b488a3a6688e7967e5758748b98c76824b6b8c2cc7eace6d96167cd"
+      "bytes": 1903,
+      "sha256": "47e54dca8bff109a219b52ba6e330bfa9e5cd4271613fa7730da1a16d1903dde"
     }
   }
 }
