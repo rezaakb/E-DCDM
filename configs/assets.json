@@ -1,0 +1,67 @@
+{
+  "repo_id": "rezaakb/E-DCDM",
+  "repo_type": "dataset",
+  "revision": "459e28fa7f69aea7456e171e1ba5a84aa36737d5",
+  "files": {
+    "checkpoints/darcy/energy/seed-811.pt": {
+      "bytes": 408105,
+      "sha256": "58ce255aafaf6230a36912693d3efd4beacdacbe6d8284e246b67b9bfaa37b07"
+    },
+    "checkpoints/darcy/energy/seed-812.pt": {
+      "bytes": 408105,
+      "sha256": "d2e3c47d19772823b6e5fef8cd4d48ddef7f4f1a8660ee5a7e14649f801be5af"
+    },
+    "checkpoints/darcy/energy/seed-813.pt": {
+      "bytes": 408105,
+      "sha256": "9393432178be2454f6c769cf5609f6d16b206ceb3fdd8f3a9d74d3affe8ece88"
+    },
+    "checkpoints/darcy/residual/seed-811.pt": {
+      "bytes": 408105,
+      "sha256": "e4f50d80eda8203d9fa59339dcac9197a462e4719c2b9a5305ed039323df8cfa"
+    },
+    "checkpoints/darcy/residual/seed-812.pt": {
+      "bytes": 408105,
+      "sha256": "042637b0e2f9f891d0a524a51e55c7c859e5c881dda830575dcd8ac8c95f2ad0"
+    },
+    "checkpoints/darcy/residual/seed-813.pt": {
+      "bytes": 408105,
+      "sha256": "e02ba10986f6e986130ebb1e6483c3aeb7f84d25eab09fa2dcd08c1b4f0484ea"
+    },
+    "checkpoints/screened-poisson/energy/seed-821.pt": {
+      "bytes": 408105,
+      "sha256": "7dca4e64fa17e02b8d7f0fbf5aa61d9a901346a90923315766e68fda8c2b17f4"
+    },
+    "checkpoints/screened-poisson/energy/seed-822.pt": {
+      "bytes": 408105,
+      "sha256": "bdc1d25fea4fd096cde1906a8714cbd1709063356aaabcfe5d099a1ead3dec62"
+    },
+    "checkpoints/screened-poisson/energy/seed-823.pt": {
+      "bytes": 408105,
+      "sha256": "875f7a4e22afcd1613198f93e59ea6fd399d46d41e506f3ee8a2eb807359961e"
+    },
+    "checkpoints/screened-poisson/residual/seed-821.pt": {
+      "bytes": 408105,
+      "sha256": "fa37eb94a096eb87257507b606c99cd4128a656ae2fac4f1b267627de5a70f25"
+    },
+    "checkpoints/screened-poisson/residual/seed-822.pt": {
+      "bytes": 408105,
+      "sha256": "53870e9788c898405e85177d57d6dc3a9b0529300b1bd44e246fedf3a5a3f311"
+    },
+    "checkpoints/screened-poisson/residual/seed-823.pt": {
+      "bytes": 408105,
+      "sha256": "54b27f52233173960d58c84aa85ca4a661c910ca742329c2b9e0bffceec88234"
+    },
+    "evaluation/darcy.npz": {
+      "bytes": 318985,
+      "sha256": "a05d54bca9ab45c9ff5a8d68b90a85b4250ebb47e58bf5dec2a2b074462e75a8"
+    },
+    "evaluation/screened-poisson.npz": {
+      "bytes": 124446,
+      "sha256": "b72a0501d724556ee47f85ac7319a38f1d6a169bfe76e93673c8dac722b8c50a"
+    },
+    "metadata.json": {
+      "bytes": 1236,
+      "sha256": "5bd58d453b488a3a6688e7967e5758748b98c76824b6b8c2cc7eace6d96167cd"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this code or its research artifacts."
+title: "Energy-Decrease Training for Learned Conjugate Directions"
+authors:
+  - family-names: Akbarian Bafghi
+    given-names: Reza
+  - family-names: Sharma
+    given-names: Rahul
+  - family-names: Davenport
+    given-names: John L.
+  - family-names: Raissi
+    given-names: Maziar
+url: "https://github.com/rezaakb/E-DCDM"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Energy-Decrease Training for Learned Conjugate Directions"
+  authors:
+    - family-names: Akbarian Bafghi
+      given-names: Reza
+    - family-names: Sharma
+      given-names: Rahul
+    - family-names: Davenport
+      given-names: John L.
+    - family-names: Raissi
+      given-names: Maziar
+  collection-title: "International Conference on Learning Representations"
+  year: 2027
+  url: "https://openreview.net/forum?id=bxZoZLJULf"
