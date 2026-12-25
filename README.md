@@ -97,3 +97,17 @@ python -m ruff check .
 Code and author-trained weights are MIT licensed. Benchmark data are CC BY 4.0;
 source-specific attribution and transformations appear in
 [THIRD_PARTY.md](THIRD_PARTY.md) and in the dataset's notices.
+
+## Citation
+
+If you use this code, data, or checkpoints, please cite:
+
+```bibtex
+@inproceedings{akbarianbafghi2027edcdm,
+  title = {Energy-Decrease Training for Learned Conjugate Directions},
+  author = {Akbarian Bafghi, Reza and Sharma, Rahul and Davenport, John L. and Raissi, Maziar},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://openreview.net/forum?id=bxZoZLJULf}
+}
+```
